@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Private environment variables
+.env
+.env.*
+!.env.example
+
+# Database files and backups
+database/
+dump/
+backups/
+*.sqlite
+*.sqlite3
+*.bson
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+const base=process.env.TEST_URL||'http://localhost:4000';
+let cookie='';
+async function call(path,method='GET',body,status=200){const r=await fetch(base+'/api/'+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie},...(body===undefined?{}:{body:JSON.stringify(body)})});assert.equal(r.status,status,path);if(r.headers.get('set-cookie'))cookie=r.headers.get('set-cookie').split(';')[0];return r.json()}
+await call('health');await call('pets');await call('pets','POST',{},401);await call('signup','POST',null,400);
+await call('signup','POST',{name:'Smoke Test',email:`smoke-${Date.now()}@example.test`,password:'TestPassword123'});await call('pets','POST',{},403);await call('logout','POST');await call('admin/login','POST',{password:process.env.ADMIN_PASSWORD||'ajar123'});const p=await call('pets','POST',{name:'Smoke test pet',species:'Dog'},201);try{await call('pets/'+p.id,'PATCH',{status:'Invalid'},400);await call('pets/'+p.id,'PATCH',{condition:'Recovering'});assert((await call('pets')).some(x=>x.id===p.id&&x.condition==='Recovering'));}finally{await call('pets/'+p.id,'DELETE');await call('logout','POST')};console.log('Smoke checks passed; test user remains in database.');

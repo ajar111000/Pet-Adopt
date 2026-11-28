@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#294f3e;background:#eff9f3;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-width:320px;background:#eff9f3}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit}a{text-decoration:none}.app-shell{min-height:100vh;display:flex;flex-direction:column}.app-shell>main{flex:1}.app-shell>.footer{margin-top:auto}::selection{background:#bce8cd;color:#075b43}
+
+/* Premium colorful motion layer */
+:root{--brand:#087a50;--brand-dark:#075b3e;--brand-light:#e8f7ee;--pink:#087a50;--violet:#087a50;--peach:#087a50}
+body{background:linear-gradient(135deg,#f5fff9 0%,#fff7fb 48%,#f6f4ff 100%)}
+button{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(0) scale(.97)}
+.pet-card,.filters,.results,.add-pet-form,.dashboard-card,.stat-card{animation:riseIn .55s both}
+.pet-card{transition:transform .3s ease,box-shadow .3s ease}
+.pet-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 20px 42px #335c4830}
+.pet-card-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.pet-card:hover .pet-card-image img{transform:scale(1.07)}
+.find-intro{position:relative;overflow:hidden}
+.find-intro:after{content:"🐾";position:absolute;right:8%;top:5%;font-size:clamp(55px,8vw,105px);opacity:.09;transform:rotate(-18deg);pointer-events:none;animation:pawDrift 5s ease-in-out infinite}
+.eyebrow{color:#087a50}
+.primary,.view-pet,.form-actions button:last-child{background:linear-gradient(115deg,#087a50,#0b9964);color:#fff;box-shadow:0 7px 18px #087a5030;border:0}
+.brand-mark{background:linear-gradient(135deg,#d8f5e4,#bcebd0);color:#087a50}
+::selection{background:#bce8cd;color:#075b3e}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pawDrift{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(-12px) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Unified green brand theme for primary actions */
+.primary,.primary.small,.view-pet,.form-actions button:last-child{background:linear-gradient(135deg,#087a50 0%,#0b9964 100%)!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px #087a5028!important}
+.primary:hover,.view-pet:hover,.form-actions button:last-child:hover{background:linear-gradient(135deg,#066640 0%,#087a50 100%)!important;box-shadow:0 9px 20px #087a5038!important}
+.view-pet{border-radius:9px}
+.header-search>button{background:#087a50!important}
+.main-nav button.active{color:#087a50}
+.main-nav button.active{border-bottom-color:#0b9964}
