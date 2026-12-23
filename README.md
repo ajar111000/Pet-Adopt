@@ -31,3 +31,10 @@ Backend JavaScript syntax checks passed. npm registry DNS access failed in the b
 ## Final review
 20 JS/JSX source files parsed with TypeScript parser; no syntax diagnostics or missing relative imports. Node backend syntax checks passed. npm install failed with EAI_AGAIN; no MongoDB server was available. Live smoke test not executed. With a disposable local database and app running, open a second terminal and run `npm run test:smoke`. This creates a test user and creates/deletes a test pet. Do not run against production.
 Fixes: live inquiry counts, unavailable pet guard, JSON body and status validation, random numeric IDs, login throttling, stronger production admin password requirement, missing static asset handling. Meet & greet still uses the inquiry workflow, not a separate scheduling service.
+## Technologies Used
+
+- React.js - Frontend
+- Node.js - Backend
+- MongoDB - Database
+- Mongoose - Database connection
+- Git and GitHub - Version control
