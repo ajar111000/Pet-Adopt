@@ -1,6 +1,11 @@
 # Pet-Adopt — MongoDB monolithic application
 
 ## Windows setup
+## Project Description
+
+Pet-Adopt is a full-stack web application
+that helps users find and adopt pets.
+It also provides pet management features.
 Install Node.js 24 and MongoDB Community Server (with its Windows service running). MongoDB Compass is optional and is a GUI, not the database server. Alternatively use MongoDB Atlas with a database user and permitted network access.
 Open this folder in VS Code. In CMD run:
 
